@@ -271,6 +271,18 @@ check("K16 only T1 signature invalid, chain + later sigs valid", "WITHHELD",
       verify(_c, now=_V, horizons=_GEN, stamper_windows=_w16, **pins(_c))[0],
       "every stamp signature checked, not only the newest")
 
+# K17: a broken prev link is caught even when every signature verifies. T2 is signed
+# over a wrong prev and T3 re-signed so its own prev matches, so only the chain fails.
+_c = _vec53(); _t1, _t2, _t3 = _c["timestamps"]
+_k2c, _k3c = Ed25519PrivateKey.generate(), Ed25519PrivateKey.generate()
+_nt2 = P.make_stamp(_k2c, _t2["root"], _t2["alg"], at=_t2["stamped_at"], prev=P.sha256(b"not-the-previous-stamp"))
+_nt3 = P.make_stamp(_k3c, _t3["root"], _t3["alg"], at=_t3["stamped_at"], prev=P.stamp_link(_nt2))
+_c["timestamps"] = [_t1, _nt2, _nt3]
+_w17 = {k: {"not_after": "2029-06-01T00:00:00Z"} for k in _k(_c)}
+check("K17 broken prev link, all signatures valid", "WITHHELD",
+      verify(_c, now=_V, horizons=_GEN, stamper_windows=_w17, **pins(_c))[0],
+      "isolates the timestamp-chain check")
+
 print("\n" + "="*78)
 print(f"SUMMARY: {sum(RESULTS)}/{len(RESULTS)} behaved as expected")
 sys.exit(0 if all(RESULTS) else 1)

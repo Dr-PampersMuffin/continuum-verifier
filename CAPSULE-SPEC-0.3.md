@@ -5,9 +5,9 @@ access to the issuer, and only this spec can hand the capsule to a fresh
 implementation and get a verdict. It is the forward-durable, offline unit of
 Continuum evidence.
 
-0.2 supersedes 0.1 after an external boundary review. The format is not
-backward-compatible: a 0.1 capsule is rejected (re-issue under 0.2). The four
-changes are listed at the end.
+0.3 supersedes 0.2, which superseded 0.1 after an external boundary review. The
+format is not backward-compatible: a capsule of an earlier version is rejected
+(re-issue under 0.3). The changes at each step are listed at the end.
 
 ## What it carries (nothing is fetched at verify time)
 
