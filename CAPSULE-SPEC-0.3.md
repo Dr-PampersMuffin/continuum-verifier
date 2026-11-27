@@ -24,7 +24,8 @@ format is not backward-compatible: a capsule of an earlier version is rejected
 - `anchors[]` — public-witness commitments to `root_hash`. A witness is treated as
   durable only if it is in the durable set AND its key matches an out-of-band pin.
 - `timestamps[]` — the timestamp-renewal trail. Each entry signs its whole
-  envelope `{alg, stamped_at, digest, root}` and names the root it covers.
+  envelope `{alg, stamped_at, digest, root, prev}`, names the root it covers, and
+  chains to the previous entry through `prev`.
 - `tree_renewals[]` — the hash-tree-renewal chain (may be empty). Each entry
   rebuilds the tree over the same leaf data under a new hash, chains to the prior
   root, and is signed by a renewer key.
